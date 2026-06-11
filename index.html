@@ -1,140 +1,292 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Scores Mondial 2026</title>
 <style>
 *{box-sizing:border-box}
 body{
   margin:0;
   font-family:Arial,sans-serif;
-  background:linear-gradient(180deg,#061733,#0b3d91);
+  background:#020b1f;
   color:white;
 }
-header{
-  padding:25px 18px;
-  text-align:center;
+.app{
+  max-width:430px;
+  margin:auto;
+  min-height:100vh;
+  background:linear-gradient(180deg,#00142f,#031b3d 45%,#020b1f);
+  padding-bottom:90px;
 }
-.logo{font-size:42px}
-h1{margin:8px 0;color:#ffd23f}
-.subtitle{color:#cbd5e1}
-.container{max-width:520px;margin:auto;padding:15px}
-.card{
-  background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:18px;
-  padding:18px;
-  margin-bottom:16px;
-  box-shadow:0 10px 25px rgba(0,0,0,.25);
-}
-.match{
+.hero{
+  min-height:100vh;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.25),#020b1f),
+    radial-gradient(circle at center,#0d4ea6,#020b1f 70%);
   display:flex;
-  justify-content:space-between;
+  flex-direction:column;
   align-items:center;
-  margin:14px 0;
-  padding:14px;
-  border-radius:14px;
-  background:rgba(0,0,0,.22);
+  justify-content:center;
+  text-align:center;
+  padding:30px;
 }
-.score{font-size:24px;font-weight:bold;color:#ffd23f}
-.live{
-  background:#ef4444;
-  padding:4px 8px;
-  border-radius:20px;
-  font-size:12px;
+.logo{
+  font-size:78px;
+  filter:drop-shadow(0 0 20px #ffd000);
 }
-table{width:100%;border-collapse:collapse}
-td,th{padding:10px;text-align:left}
-tr{border-bottom:1px solid rgba(255,255,255,.12)}
-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  background:#020617;
-  display:flex;
-  justify-content:space-around;
-  padding:12px 0;
+h1{
+  font-size:42px;
+  line-height:.95;
+  margin:15px 0;
 }
-nav a{color:white;text-decoration:none;font-size:14px}
-.spacer{height:70px}
-button{
+.yellow{color:#ffcc00}
+.btn{
   width:100%;
-  padding:14px;
   border:0;
-  border-radius:14px;
-  background:#ffd23f;
+  border-radius:18px;
+  padding:16px;
+  margin-top:18px;
   font-weight:bold;
   font-size:16px;
 }
+.primary{background:#ffcc00;color:#07111f}
+.secondary{background:transparent;color:white;border:1px solid #5b6b82}
+.screen{display:none;padding:20px}
+.screen.active{display:block}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+.tabs{
+  display:flex;
+  gap:18px;
+  font-size:12px;
+  color:#9fb0c8;
+  margin-bottom:18px;
+}
+.tabs span:first-child{color:white;border-bottom:3px solid #ffcc00;padding-bottom:8px}
+.card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;
+  padding:15px;
+  margin-bottom:14px;
+}
+.section-title{
+  color:#ff3b3b;
+  font-size:13px;
+  font-weight:bold;
+  margin:16px 0 10px;
+}
+.match{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:12px;
+}
+.team{text-align:center;font-size:13px}
+.flag{font-size:32px;margin-bottom:6px}
+.score{
+  font-size:34px;
+  font-weight:bold;
+}
+.live{
+  background:#ff263f;
+  color:white;
+  border-radius:6px;
+  padding:3px 7px;
+  font-size:11px;
+}
+.small{font-size:12px;color:#9fb0c8}
+.news{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.thumb{
+  width:95px;height:65px;border-radius:12px;
+  background:linear-gradient(135deg,#1b65d8,#07214c);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}
+nav{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:430px;
+  width:100%;
+  background:#020817;
+  border-top:1px solid rgba(255,255,255,.12);
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+}
+nav button{
+  background:none;
+  border:0;
+  color:#9fb0c8;
+  font-size:11px;
+}
+nav button.active{color:#ffcc00}
+.icon{font-size:22px;display:block;margin-bottom:4px}
+.stat{
+  display:grid;
+  grid-template-columns:40px 1fr 40px;
+  gap:10px;
+  align-items:center;
+  margin:14px 0;
+}
+.bar{height:5px;background:#1e293b;border-radius:10px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#ff263f,#16a34a)}
 </style>
 </head>
 <body>
 
-<header>
+<div class="app">
+
+<section id="home" class="hero screen active">
   <div class="logo">⚽</div>
-  <h1>Scores Mondial 2026</h1>
-  <p class="subtitle">Calendrier, résultats en direct et classements</p>
-</header>
+  <h1>SCORES<br>MONDIAL<br><span class="yellow">2026</span></h1>
+  <p>Calendrier · Résultats live · Classements · Infos</p>
+  <button class="btn primary" onclick="showScreen('matches')">Commencer</button>
+  <button class="btn secondary">Suivre un match</button>
+</section>
 
-<div class="container">
+<section id="matches" class="screen">
+  <div class="top"><h2>Matchs</h2><span>🔔</span></div>
+  <div class="tabs"><span>TOUS</span><span>EN DIRECT 🔴</span><span>À VENIR</span><span>TERMINÉS</span></div>
 
-  <div class="card">
-    <h2>🔥 Matchs en direct</h2>
-
-    <div class="match">
-      <div>France</div>
-      <div class="score">2 - 1</div>
-      <div>Brésil</div>
-    </div>
-    <span class="live">LIVE 72'</span>
-
-    <div class="match">
-      <div>Argentine</div>
-      <div class="score">1 - 1</div>
-      <div>Espagne</div>
-    </div>
-    <span class="live">LIVE 55'</span>
-  </div>
+  <div class="section-title">EN DIRECT</div>
 
   <div class="card">
-    <h2>📅 Prochains matchs</h2>
+    <div class="small">Groupe A <span class="live">LIVE 72'</span></div>
     <div class="match">
-      <div>Maroc</div>
-      <div>20:00</div>
-      <div>Portugal</div>
-    </div>
-    <div class="match">
-      <div>Canada</div>
-      <div>22:00</div>
-      <div>Mexique</div>
+      <div class="team"><div class="flag">🇨🇦</div>Canada</div>
+      <div class="score">1 - 2</div>
+      <div class="team"><div class="flag">🇲🇽</div>Mexique</div>
     </div>
   </div>
 
   <div class="card">
-    <h2>🏆 Classement Groupe A</h2>
+    <div class="small">Groupe B <span class="live">LIVE 45'</span></div>
+    <div class="match">
+      <div class="team"><div class="flag">🇪🇸</div>Espagne</div>
+      <div class="score">0 - 1</div>
+      <div class="team"><div class="flag">🇳🇱</div>Pays-Bas</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="small">Groupe D <span class="live">LIVE 15'</span></div>
+    <div class="match">
+      <div class="team"><div class="flag">🇫🇷</div>France</div>
+      <div class="score">1 - 0</div>
+      <div class="team"><div class="flag">🇦🇺</div>Australie</div>
+    </div>
+  </div>
+
+  <div class="section-title">À VENIR</div>
+  <div class="card">
+    <div class="match">
+      <div class="team"><div class="flag">🇦🇷</div>Argentine</div>
+      <div>18:00</div>
+      <div class="team"><div class="flag">🇸🇦</div>Arabie Saoudite</div>
+    </div>
+  </div>
+</section>
+
+<section id="groups" class="screen">
+  <div class="top"><h2>Groupes</h2><span>🏆</span></div>
+  <div class="tabs"><span>GROUPE A</span><span>GROUPE B</span><span>GROUPE C</span></div>
+  <div class="card">
     <table>
-      <tr><th>#</th><th>Équipe</th><th>Pts</th></tr>
-      <tr><td>1</td><td>France</td><td>6</td></tr>
-      <tr><td>2</td><td>Brésil</td><td>4</td></tr>
-      <tr><td>3</td><td>Espagne</td><td>2</td></tr>
-      <tr><td>4</td><td>Argentine</td><td>1</td></tr>
+      <tr><th>#</th><th>Équipe</th><th>J</th><th>Pts</th></tr>
+      <tr><td>1</td><td>🇲🇽 Mexique</td><td>1</td><td>3</td></tr>
+      <tr><td>2</td><td>🇨🇦 Canada</td><td>1</td><td>0</td></tr>
+      <tr><td>3</td><td>🇨🇱 Chili</td><td>0</td><td>0</td></tr>
+      <tr><td>4</td><td>🇵🇪 Pérou</td><td>0</td><td>0</td></tr>
     </table>
   </div>
+</section>
 
-  <button>Activer les notifications</button>
+<section id="details" class="screen">
+  <div class="top"><h2>Groupe A</h2><span>⭐</span></div>
+  <div class="card">
+    <div class="match">
+      <div class="team"><div class="flag">🇨🇦</div>Canada</div>
+      <div class="score">1 - 2<br><span class="live">LIVE</span></div>
+      <div class="team"><div class="flag">🇲🇽</div>Mexique</div>
+    </div>
+  </div>
+
+  <h3>Événements</h3>
+  <div class="card">
+    <p>15' ⚽ H. Lozano</p>
+    <p>32' 🟨 S. Eustáquio</p>
+    <p>45' ⚽ J. Giménez</p>
+    <p>55' ⚽ C. Larin</p>
+  </div>
+
+  <h3>Stats du match</h3>
+  <div class="card">
+    <div class="stat"><b>48%</b><div class="bar"><div class="fill" style="width:52%"></div></div><b>52%</b></div>
+    <div class="small" style="text-align:center">Possession</div>
+    <div class="stat"><b>8</b><div class="bar"><div class="fill" style="width:60%"></div></div><b>11</b></div>
+    <div class="small" style="text-align:center">Tirs</div>
+    <div class="stat"><b>3</b><div class="bar"><div class="fill" style="width:65%"></div></div><b>5</b></div>
+    <div class="small" style="text-align:center">Tirs cadrés</div>
+  </div>
+</section>
+
+<section id="news" class="screen">
+  <div class="top"><h2>Actualités</h2></div>
+  <div class="card">
+    <div class="thumb" style="width:100%;height:160px">🏆</div>
+    <h3>Le calendrier complet du Mondial 2026 est disponible</h3>
+    <p class="small">Il y a 2 heures</p>
+  </div>
+
+  <div class="card news">
+    <div class="thumb">🏟️</div>
+    <div>
+      <h4>Les stades hôtes du Mondial 2026</h4>
+      <p class="small">Il y a 5 heures</p>
+    </div>
+  </div>
+
+  <div class="card news">
+    <div class="thumb">⚽</div>
+    <div>
+      <h4>Équipes : tout ce qu’il faut savoir</h4>
+      <p class="small">Il y a 1 jour</p>
+    </div>
+  </div>
+</section>
+
+<nav>
+  <button class="active" onclick="showScreen('home',this)"><span class="icon">🏠</span>Accueil</button>
+  <button onclick="showScreen('matches',this)"><span class="icon">⚽</span>Matchs</button>
+  <button onclick="showScreen('groups',this)"><span class="icon">🏆</span>Groupes</button>
+  <button onclick="showScreen('details',this)"><span class="icon">📊</span>Stats</button>
+  <button onclick="showScreen('news',this)"><span class="icon">📰</span>Infos</button>
+</nav>
 
 </div>
 
-<div class="spacer"></div>
-
-<nav>
-  <a href="#">Accueil</a>
-  <a href="#">Matchs</a>
-  <a href="#">Classement</a>
-  <a href="#">Infos</a>
-</nav>
+<script>
+function showScreen(id,btn){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+</script>
 
 </body>
 </html>
